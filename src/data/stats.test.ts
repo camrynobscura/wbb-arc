@@ -3,9 +3,11 @@ import { STATS, photoUrls, statDescBody } from "./stats";
 
 describe("statDescBody — the description under the drill-down heading", () => {
   it("drops the leading name and capitalizes what's left", () => {
-    expect(statDescBody("Points — how many the player scores per game")).toBe("How many the player scores per game.");
-    expect(statDescBody("Three-point % — how often the player's three-point attempts go in")).toBe(
-      "How often the player's three-point attempts go in.",
+    expect(statDescBody("Points — the average number of points the player scores per game")).toBe(
+      "The average number of points the player scores per game.",
+    );
+    expect(statDescBody("Field goal % — the ratio of the player's field goals made to field goals attempted")).toBe(
+      "The ratio of the player's field goals made to field goals attempted.",
     );
   });
 

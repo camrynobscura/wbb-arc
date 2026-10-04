@@ -7,53 +7,61 @@ export interface StatDef {
   /** Whether the stat is a percentage (rendered as e.g. "43.2%") vs. a raw count. */
   pct: boolean;
   /** A one-line explanation for the stat's tooltip. A phrase: capitalized, with no closing period (the
-      tooltip adds one, InfoTip's `asSentence`, and so does `statDescBody` for the stat detail). */
+      tooltip adds one, InfoTip's `asSentence`, and so does `statDescBody` for the stat detail). The wording
+      follows ESPN's own stat descriptions (the `descriptions` in its stats feed, read 2026-10-04), recast
+      around "the player"; ESPN has none for true shooting %, which is computed here. */
   desc: string;
 }
 
 export const STATS: StatDef[] = [
-  { key: "pts", short: "PTS", label: "Points", pct: false, desc: "Points — how many the player scores per game" },
+  {
+    key: "pts",
+    short: "PTS",
+    label: "Points",
+    pct: false,
+    desc: "Points — the average number of points the player scores per game",
+  },
   {
     key: "reb",
     short: "REB",
     label: "Rebounds",
     pct: false,
-    desc: "Rebounds — securing the ball after a miss, per game (offense + defense)",
+    desc: "Rebounds — the average number of times per game the player gets possession of the ball after a missed shot",
   },
   {
     key: "ast",
     short: "AST",
     label: "Assists",
     pct: false,
-    desc: "Assists — passes that lead directly to a teammate's basket, per game",
+    desc: "Assists — the average number of times per game the player's pass leads to a teammate's score",
   },
   {
     key: "stl",
     short: "STL",
     label: "Steals",
     pct: false,
-    desc: "Steals — taking the ball away from the offense, per game",
+    desc: "Steals — the average number of times per game the player forces a turnover by intercepting or deflecting a pass or dribble",
   },
   {
     key: "blk",
     short: "BLK",
     label: "Blocks",
     pct: false,
-    desc: "Blocks — deflecting an opponent's shot attempt, per game",
+    desc: "Blocks — the average number of times per game the player legally deflects an opponent's field goal attempt",
   },
   {
     key: "fgp",
     short: "FG%",
     label: "Field Goal %",
     pct: true,
-    desc: "Field goal % — how often the player's shots from the floor go in",
+    desc: "Field goal % — the ratio of the player's field goals made to field goals attempted",
   },
   {
     key: "tpp",
     short: "3P%",
     label: "3-Point %",
     pct: true,
-    desc: "Three-point % — how often the player's three-point attempts go in",
+    desc: "Three-point % — the ratio of the player's three-point field goals made to three-point field goals attempted",
   },
   // The one advanced stat shown: higher is better and it has a league average, so it works in every mode.
   {
@@ -61,7 +69,7 @@ export const STATS: StatDef[] = [
     short: "TS%",
     label: "True Shooting %",
     pct: true,
-    desc: "True shooting % — overall scoring efficiency across twos, threes, and free throws",
+    desc: "True shooting % — a measure of the player's shooting efficiency that counts two-point shots, three-point shots and free throws",
   },
 ];
 
@@ -84,8 +92,8 @@ export function photoUrls(espnId: string, size: number): [resized: string, origi
 }
 
 /** The description without its "Name — " lead-in, capitalized and closed with a period, for the stat
-    detail, whose title already says the name. "Points — how many the player scores per game" → "How many
-    the player scores per game." */
+    detail, whose title already says the name. "Points — the average number of points the player scores per
+    game" → "The average number of points the player scores per game." */
 export function statDescBody(desc: string): string {
   const body = desc.replace(/^[^—]+—\s*/, "");
   return body.charAt(0).toUpperCase() + body.slice(1) + (body.endsWith(".") ? "" : ".");
