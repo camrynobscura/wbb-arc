@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { useArrivalFocus } from "../pageArrival";
+import { LANDING_TITLE, useArrivalFocus } from "../pageArrival";
 import type { PlayerSummary } from "../data/api";
 import type { FeaturedPlayer } from "../data/featured";
 import { PlayerPhoto } from "./PlayerPhoto";
@@ -33,11 +33,11 @@ export function SelectView({ featured, players, listFailed, onPick }: SelectView
         className="page-heading"
         style={{ fontSize: "var(--fs-3xl)", marginBottom: "var(--space-3)" }}
       >
-        WNBA Arc
+        {LANDING_TITLE}
       </h1>
       <p className="text-muted" style={{ fontSize: "var(--fs-base)", marginBottom: "var(--space-5)" }}>
-        Breakout season or slump? Choose a player to see a heatmap of their stats over the years, measuring each season
-        against the averages from their career, the league, or players at their position.
+        Breakout season or slump? Choose a WNBA player to see a heatmap of their stats over the years, measuring each
+        season against the averages from their career, the league, or players at their position.
       </p>
 
       <PlayerSearch variant="hero" players={players} listFailed={listFailed} onPick={onPick} />

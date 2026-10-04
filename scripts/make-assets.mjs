@@ -70,7 +70,7 @@ function card() {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${BG}"/>
-  <text x="80" y="325" font-family="Barlow Condensed" font-weight="600" font-size="132" fill="${TEXT}">WNBA Arc</text>
+  <text x="80" y="325" font-family="Barlow Condensed" font-weight="600" font-size="132" fill="${TEXT}">Arc</text>
   <text x="84" y="397" font-family="Barlow" font-weight="500" font-size="44" fill="${TEXT}">Breakout season or slump?</text>
   ${labels.join("\n  ")}
   ${cells.join("\n  ")}

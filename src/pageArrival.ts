@@ -2,9 +2,14 @@ import { useEffect, type RefObject } from "react";
 import { useLocation } from "react-router-dom";
 
 /** The site's name, as the browser tab shows it. */
-export const SITE_NAME = "WNBA Arc";
+export const SITE_NAME = "Arc";
 
-/** "A'ja Wilson — WNBA Arc": a page's tab title. */
+/** The landing page's heading and its tab title: the name alone says nothing in a bookmark or a search
+ *  result, so this says what the site is. index.html's <title> and og:title hold the same text, for the
+ *  moment before the app runs and for link previews. */
+export const LANDING_TITLE = "Arc: Women's Basketball Analytics";
+
+/** "A'ja Wilson — Arc": a page's tab title. */
 export const pageTitle = (page: string) => `${page} — ${SITE_NAME}`;
 
 /** Sets the browser tab's title for the page on screen, so tabs, history, bookmarks and a screen reader's

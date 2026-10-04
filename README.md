@@ -1,4 +1,4 @@
-# WNBA Arc
+# Arc
 
 A full-stack data app that compares each season of a WNBA player's career with their own career
 average, the league that year, or players at their position. Every season is shown as a heatmap of
@@ -244,7 +244,7 @@ Player stats come from ESPN's public stats endpoints. True shooting % is compute
 totals rather than taken from a precomputed field. Rebound percentages and all-in-one ratings like
 PER aren't included: ESPN doesn't publish the opponent data or ratings they need.
 
-WNBA Arc is an independent, unofficial project, not affiliated with the WNBA or ESPN.
+Arc is an independent, unofficial project, not affiliated with the WNBA or ESPN.
 
 ## License
 

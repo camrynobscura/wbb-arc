@@ -3,7 +3,7 @@ import { expect, heading, search, test } from "./support";
 
 test("the landing page finds a player and opens their page, focus on the name", async ({ page }) => {
   await page.goto("/");
-  await expect(heading(page)).toHaveText("WNBA Arc");
+  await expect(heading(page)).toHaveText("Arc: Women's Basketball Analytics");
   await search(page).fill("wil");
   await expect(page.getByRole("option")).toHaveText([/A'ja Wilson/, /Aaliyah Wilson/]);
   await page.keyboard.press("ArrowDown");

@@ -141,8 +141,8 @@ export function AboutView({ onBack }: AboutViewProps) {
       </section>
 
       <p className="text-muted" style={{ margin: "var(--space-10) 0 0", fontSize: "var(--fs-sm)", lineHeight: 1.5 }}>
-        WNBA Arc is an independent, unofficial project. It isn't affiliated with or endorsed by the WNBA or ESPN. Team
-        and player names and photos belong to their owners.
+        Arc is an independent, unofficial project. It isn't affiliated with or endorsed by the WNBA or ESPN. Team and
+        player names and photos belong to their owners.
       </p>
     </main>
   );
