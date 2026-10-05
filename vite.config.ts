@@ -110,7 +110,7 @@ function previewHeaders(): Plugin {
 
 /**
  * Dev-only API proxy: with `VITE_API_BASE` unset, the app fetches the same-origin path `/api`, forwarded
- * here to the wnba-data server on localhost:3001 without the prefix. Same-origin, so dev needs no CORS
+ * here to the wbb-data server on localhost:3001 without the prefix. Same-origin, so dev needs no CORS
  * setup, and a phone on the same wifi works (`npm run dev -- --host`), where "localhost" would mean the
  * phone. Production calls the deployed API directly (VITE_API_BASE, set at build time); `preview` gets
  * the proxy too.

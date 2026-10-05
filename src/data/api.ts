@@ -1,6 +1,6 @@
 /**
- * The frontend's view of the wnba-data read API. These types mirror the API contract
- * (wnba-data/src/api/contract.ts), trimmed to the fields this UI uses: the API's other advanced rates
+ * The frontend's view of the wbb-data read API. These types mirror the API contract
+ * (wbb-data/src/api/contract.ts), trimmed to the fields this UI uses: the API's other advanced rates
  * are in the JSON but not typed here.
  */
 
@@ -36,7 +36,7 @@ export interface SeasonPlayed {
   gp: number;
   /** The games the player's team played that season (so far, in a season in progress): the Y in "17 of
       Y games" and what every games bar scales by. The last team, if traded; never less than gp. From
-      wnba-data's team_season_games (migration 008). */
+      wbb-data's team_season_games (migration 008). */
   teamGames: number;
   min: number | null; // minutes per game; null when not available
   pts: number;

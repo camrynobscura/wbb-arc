@@ -10,7 +10,7 @@
  *  shows league history.) */
 export const PLAYER_LIST_PATH = "/players?scope=all";
 
-/** Where the wnba-data read API lives, from `VITE_API_BASE`. Set it at build time (e.g. in the Netlify
+/** Where the wbb-data read API lives, from `VITE_API_BASE`. Set it at build time (e.g. in the Netlify
  *  env) to point at the deployed API. Unset (local dev) it falls back to the same-origin `/api` path,
  *  which the Vite dev server proxies to the API (vite.config.ts). A relative path means the browser
  *  never makes a cross-origin request in dev, so the app works from any device that can reach the dev

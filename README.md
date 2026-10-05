@@ -5,11 +5,11 @@ average, the league that year, or players at their position. Every season is sho
 eight stats.
 
 The system is two repositories: this one, the **React + TypeScript frontend**, and
-**[wnba-data](https://github.com/camrynobscura/wnba-data)**, a **Node + Postgres data service** that
+**[wbb-data](https://github.com/camrynobscura/wbb-data)**, a **Node + Postgres data service** that
 ingests ESPN's stats every day, computes the averages, spreads and ranks, and serves them through a
 small read-only API. This README covers both.
 
-**[Live demo →](https://wnba-arc.netlify.app)**
+**[Live demo →](https://wbb-arc.netlify.app)**
 
 | Heatmap | Stat detail |
 | :--: | :--: |
@@ -36,7 +36,7 @@ ESPN JSON  ->  ingest scripts  ->  Postgres  ->  Express API  ->  React app
 The API's JSON is the only contract between the two repos. The frontend keeps its own mirror types
 instead of a shared package, and the database stays private behind the API.
 
-### Data service ([wnba-data](https://github.com/camrynobscura/wnba-data))
+### Data service ([wbb-data](https://github.com/camrynobscura/wbb-data))
 
 **Ingest**
 - Discovers every player who has appeared in a WNBA regular season since 1997 (1,218 today) and
@@ -215,7 +215,7 @@ interface in three real browsers.
 ## Running locally
 
 The frontend needs Node 20.19+ or 22.12+ and the data API running on port 3001 (setup is in the
-[wnba-data](https://github.com/camrynobscura/wnba-data) README).
+[wbb-data](https://github.com/camrynobscura/wbb-data) README).
 
 ```bash
 npm install

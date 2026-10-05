@@ -7,7 +7,7 @@ import type { LeagueSeason, PlayerDetail, PositionSeason, SeasonPlayed } from ".
 /** The "played enough to count" bar: a season qualifies at QUALIFYING_GAMES of a FULL_SCHEDULE_GAMES-game
     schedule, scaled to the team's games that year (20 of 44 today, 13 of 28 in 1997). It's
     Basketball-Reference's WNBA per-game requirement, scaled so a short season isn't judged by a long
-    one's bar, and compared in integers (gp × FULL < QUALIFYING × team games). Must equal wnba-data's pair
+    one's bar, and compared in integers (gp × FULL < QUALIFYING × team games). Must equal wbb-data's pair
     (src/db/computeLeague.ts), which uses the same bar to pick who counts toward the league averages,
     spreads and ranks. */
 export const QUALIFYING_GAMES = 20;
@@ -29,7 +29,7 @@ const FULL_STEPS = 3;
     TS%). Separate from the games bar: a full season can still be thin on attempts. */
 const TINT_FLOOR: Record<RateKey, number> = { fgp: 100, tpp: 40, tsPct: 100 };
 /** Enough shots to rank a shooting %, per 44 team games: attempts or makes. A copy of the API's floor
-    (wnba-data src/api/queries.ts RATE_RANK_FLOOR), used only to word the note on a colored cell that
+    (wbb-data src/api/queries.ts RATE_RANK_FLOOR), used only to word the note on a colored cell that
     falls short ("Needs 55 attempts from three or 19 made to rank"); the rank itself always comes from
     the API. The API's pool also requires TINT_FLOOR (its RATE_TINT_FLOOR), so a ranked season is always
     a colored one. Keep all three in step. */
