@@ -102,6 +102,9 @@ export interface Meta {
   /** "YYYY-MM-DD" of the latest completed regular-season game in the data: the footer's "Stats
       through …". Null until the API has recorded one. */
   statsThrough?: string | null;
+  /** True once the regular season `statsThrough` belongs to has ended (ESPN's season phase). Missing
+      from an API older than that field, null until a refresh has recorded a phase. */
+  regularSeasonOver?: boolean | null;
 }
 
 /** Standard deviations, sent only for the five counting stats (the shooting %s use a relative gap).

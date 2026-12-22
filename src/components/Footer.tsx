@@ -27,14 +27,20 @@ function formatInstant(iso: string): string | null {
 
 /**
  * The footer's freshness line: "Stats through <the last completed game>", the sentence a stats site uses.
- * In the playoffs and the offseason it stays on the last regular-season game, which is the point.
+ * In the playoffs and the offseason it stays on the last regular-season game, which is the point, and
+ * `note` says why ("End of regular season"), so an old date doesn't read as a stalled feed.
  * "Data current as of <run time>" is the fallback for an API that hasn't recorded a game date yet.
  */
-export function freshnessLine(meta: Meta | null): { lead: string; day: string; dateTime: string } | null {
+export function freshnessLine(
+  meta: Meta | null,
+): { lead: string; day: string; dateTime: string; note?: string } | null {
   if (!meta) return null;
   if (meta.statsThrough) {
     const day = formatDay(meta.statsThrough);
-    if (day) return { lead: "Stats through", day, dateTime: meta.statsThrough };
+    if (day) {
+      const line = { lead: "Stats through", day, dateTime: meta.statsThrough };
+      return meta.regularSeasonOver === true ? { ...line, note: "End of regular season" } : line;
+    }
   }
   if (meta.lastScrapedAt) {
     const day = formatInstant(meta.lastScrapedAt);
@@ -56,6 +62,7 @@ export function Footer({ meta, showAbout = true }: FooterProps) {
       {fresh && (
         <span className="foot-chip text-muted">
           {fresh.lead} <time dateTime={fresh.dateTime}>{fresh.day}</time>
+          {fresh.note && <span className="foot-chip-note">{fresh.note}</span>}
         </span>
       )}
       {/* margin-left: auto keeps the icons on the right when the chip is hidden. No gap: each icon's hit

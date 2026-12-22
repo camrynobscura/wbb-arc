@@ -14,6 +14,22 @@ describe("freshnessLine", () => {
     expect(freshnessLine({ lastScrapedAt: "2026-09-24T09:00:00.000Z" })?.lead).toBe("Data current as of");
   });
 
+  it("adds the end-of-season note under a game date once the API says the regular season is over", () => {
+    const over = { lastScrapedAt: "2026-12-04T14:52:01.329Z", statsThrough: "2026-09-24", regularSeasonOver: true };
+    expect(freshnessLine(over)).toEqual({
+      lead: "Stats through",
+      day: "Sep 24, 2026",
+      dateTime: "2026-09-24",
+      note: "End of regular season",
+    });
+    // During the season, before a phase is recorded, or from an older API: no note.
+    for (const regularSeasonOver of [false, null, undefined]) {
+      expect(freshnessLine({ ...over, regularSeasonOver })).not.toHaveProperty("note");
+    }
+    // Never under the fallback line: a run time isn't a game date.
+    expect(freshnessLine({ ...over, statsThrough: null })).not.toHaveProperty("note");
+  });
+
   it("is null with nothing to say — the chip hides rather than showing an empty line", () => {
     expect(freshnessLine(null)).toBeNull();
     expect(freshnessLine({ lastScrapedAt: null, statsThrough: null })).toBeNull();

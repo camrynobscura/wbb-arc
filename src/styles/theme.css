@@ -518,13 +518,18 @@ select.select-reset {
 }
 .foot-chip {
   /* inline-block, not inline-flex: a flex box drops the space between the text and its <time> child
-     ("as ofSep 23"). 34px tall: a 32px line plus the hairlines. */
+     ("as ofSep 23"). One line is 34px tall, the icons' hit height: an 18px line, 7px above and below, and
+     the hairlines. Padding rather than a 32px line-height, so a second line (or enlarged text that wraps)
+     sits under the first instead of 32px below it. */
   display: inline-block;
-  line-height: 32px;
-  padding: 0 var(--space-3);
+  line-height: 1.5;
+  padding: 7px var(--space-3);
   font-size: var(--fs-xs);
   letter-spacing: 0.02em;
   border: 1px solid var(--color-divider);
+}
+.foot-chip-note {
+  display: block;
 }
 
 /* — search — */

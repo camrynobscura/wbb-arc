@@ -23,7 +23,7 @@ small read-only API. This README covers both.
 | API | Node, TypeScript, Express 5, raw `pg` (no ORM) | Render |
 | Database | Postgres, 10 plain-SQL migrations | Supabase |
 | Ingest | TypeScript scripts over ESPN's public JSON | GitHub Actions, daily |
-| Tests | Frontend: 164 unit, 39 browser tests in Chromium, Firefox and WebKit. Backend: 101 unit, 27 on a real Postgres | Vitest, Playwright |
+| Tests | Frontend: 165 unit, 41 browser tests in Chromium, Firefox and WebKit. Backend: 141 unit, 28 on a real Postgres | Vitest, Playwright |
 | CI | oxlint, type check, Prettier, the build and all four test suites on every push | GitHub Actions |
 
 ## Architecture
