@@ -64,8 +64,8 @@ export function PlayerView({
         }}
       >
         <PlayerPhoto espn={player.espn} name={player.name} size={54} tint={teamTint(player.teamAbbr)} />
-        {/* The name comes first in the markup and the team line second, so a screen reader that jumps to
-            the heading reads on into "Las Vegas Aces, center, #22"; `order: -1` draws the line above the name. */}
+        {/* The name comes first and the team line second, so a screen reader that jumps to the heading reads
+            on into "Las Vegas Aces, center, #22". */}
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
           <h1
             ref={headingRef}
@@ -75,7 +75,7 @@ export function PlayerView({
           >
             {player.name}
           </h1>
-          <div className="kicker" style={{ marginBottom: "var(--space-1)", order: -1 }}>
+          <div className="text-muted" style={{ fontSize: "var(--fs-sm)", marginTop: "var(--space-1)" }}>
             <MetaLine text={playerMeta(player, true)} />
           </div>
         </div>

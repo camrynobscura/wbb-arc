@@ -148,9 +148,6 @@ export function StatDrilldownView({ player, stat, statKey, desc, mode, onStatCha
           under it. The real heading is visually hidden; it keeps the section in the heading outline and
           is the focus target for the heatmap's "See … history" link. */}
       <div>
-        <div className="kicker" style={{ marginBottom: "var(--space-1)" }}>
-          Stat detail
-        </div>
         <h2 id="drilldown-title" tabIndex={-1} className="sr-only">
           {stat.label}, year by year
         </h2>

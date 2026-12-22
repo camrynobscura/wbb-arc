@@ -200,13 +200,6 @@ img {
   font-stretch: condensed;
   font-weight: var(--font-heading-weight);
 }
-/* The small tracked-caps line above a title. */
-.kicker {
-  font-size: var(--fs-3xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
 
 :focus {
   outline: none;
@@ -1115,7 +1108,7 @@ select.select-reset {
   grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin: var(--space-4) 0 0;
-  padding-top: 6px; /* room for the label that overhangs the top border */
+  padding-top: 8px; /* room for the label that overhangs the top border */
 }
 .cs-plate {
   position: relative;
@@ -1128,20 +1121,19 @@ select.select-reset {
 }
 .cs-k {
   position: absolute;
-  top: -7px;
+  top: -9px;
   left: 8px;
   padding: 0 5px;
   background: var(--color-bg);
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: var(--fs-3xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  text-transform: lowercase;
   color: var(--color-text-muted);
   white-space: nowrap;
 }
-/* The label's spoken copy keeps its own case: Safari hands VoiceOver the capitals, and it spelled "LOW"
-   out letter by letter. */
+/* The label's spoken copy keeps its own case: Safari hands VoiceOver the transformed text, and in capitals
+   it spelled "LOW" out letter by letter. */
 .cs-k .sr-only {
   text-transform: none;
 }
@@ -1193,9 +1185,9 @@ select.select-reset {
     font-size: var(--fs-xl);
   }
 }
-/* A plate's label sits on its border and never wraps, so the plate must be wide enough for it. Three
-   across ran "CAREER AVG" past its plate below about 16em, and two across below about 10.4em. Neither
-   applies at the default text size. */
+/* A plate's label sits on its border and never wraps, so the plate must be wide enough for it: under these
+   widths, three across and then two across are too narrow for "career avg". Neither applies at the default
+   text size. e2e/layout.spec.ts checks every label at every width and text size. */
 @container (max-width: 16.5em) {
   .cs-plate:first-child:nth-last-child(3),
   .cs-plate:first-child:nth-last-child(3) ~ .cs-plate {

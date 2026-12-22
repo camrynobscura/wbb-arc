@@ -35,25 +35,19 @@ export function SelectView({ featured, players, listFailed, onPick }: SelectView
       >
         {LANDING_TITLE}
       </h1>
-      <p className="text-muted" style={{ fontSize: "var(--fs-base)", marginBottom: "var(--space-5)" }}>
+      {/* 2px over the spacing scale: at 20px the gap under the paragraph looked tighter than the one above it,
+          the last line's descenders and the filled search box pulling it in. */}
+      <p className="text-muted" style={{ fontSize: "var(--fs-base)", marginBottom: "calc(var(--space-5) + 0.125rem)" }}>
         Breakout season or slump? Choose a WNBA player to see a heatmap of their stats over the years, measuring each
         season against the averages from their career, the league, or players at their position.
       </p>
 
       <PlayerSearch variant="hero" players={players} listFailed={listFailed} onPick={onPick} />
 
-      <div style={{ marginTop: "var(--space-5)" }}>
-        <h2
-          className="text-muted"
-          style={{
-            fontSize: "var(--fs-md)",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            marginBottom: "var(--space-2)",
-          }}
-        >
-          Featured players
-        </h2>
+      <div style={{ marginTop: "var(--space-6)" }}>
+        {/* Hidden: the description above already says what the list is for. The heading keeps the list
+            in the page's heading outline, where a screen reader can jump to it. */}
+        <h2 className="sr-only">Featured players</h2>
         <ul
           style={{
             listStyle: "none",

@@ -66,8 +66,8 @@ export function CareerSummary({ summary: s, unit, unitShort, rankAmong }: Career
       <dl className="cs">
         {plates.map((p) => (
           <div className="cs-plate" key={p.k}>
-            {/* The label is drawn in capitals (CSS), and Safari hands VoiceOver the capitals, so "LOW" was
-                spelled out letter by letter. The drawn label is hidden from it and a plain copy is read
+            {/* The label's case is set in CSS, and Safari hands VoiceOver the transformed text (in capitals it
+                spelled "LOW" out letter by letter). The drawn label is hidden from it and a plain copy is read
                 instead ("Low", "Career average"). */}
             <dt className="cs-k">
               <span aria-hidden="true">{p.k}</span>
