@@ -4,7 +4,7 @@
  *   public/apple-touch-icon.png 180×180, the iPhone home-screen icon
  * Run after changing either: `npm run assets`. The PNGs are committed; the build doesn't run this.
  *
- * Fonts: the app bundles Barlow as .woff2 from @fontsource, but resvg's Node build reads only TrueType and
+ * Fonts: the app bundles its fonts as .woff2 from @fontsource, but resvg's Node build reads only TrueType and
  * OpenType files (with .woff2, nothing drew). So the two faces the card uses are committed as .ttf
  * (assets/brand/fonts, SIL OFL, from github.com/google/fonts). An unknown font-family draws nothing either,
  * with no error, so check the card after changing a name.
@@ -15,7 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const fontFiles = ["BarlowCondensed-SemiBold.ttf", "Barlow-Medium.ttf"].map((f) =>
+const fontFiles = ["SairaCondensed-SemiBold.ttf", "Barlow-Medium.ttf"].map((f) =>
   path.join(root, "assets/brand/fonts", f),
 );
 for (const f of fontFiles) if (!fs.existsSync(f)) throw new Error(`missing font: ${f}`);
@@ -55,7 +55,7 @@ function card() {
 
   const labels = STATS.map(
     (s, c) =>
-      `<text x="${gx + c * pitch + cell / 2}" y="${gy - 12}" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="20" fill="${MUTED}">${s}</text>`,
+      `<text x="${gx + c * pitch + cell / 2}" y="${gy - 12}" text-anchor="middle" font-family="Saira Condensed" font-weight="600" font-size="20" fill="${MUTED}">${s}</text>`,
   );
   const cells = CELLS.flatMap((row, r) =>
     row.map((fill, c) => {
@@ -70,7 +70,7 @@ function card() {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${BG}"/>
-  <text x="80" y="325" font-family="Barlow Condensed" font-weight="600" font-size="132" fill="${TEXT}">Arc</text>
+  <text x="80" y="325" font-family="Saira Condensed" font-weight="600" font-size="132" fill="${TEXT}">Arc</text>
   <text x="84" y="397" font-family="Barlow" font-weight="500" font-size="44" fill="${TEXT}">Breakout season or slump?</text>
   ${labels.join("\n  ")}
   ${cells.join("\n  ")}

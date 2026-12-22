@@ -18,7 +18,7 @@ describe("fonts.css", () => {
     expect(faces).toHaveLength(APP_FONTS.length * 3);
   });
 
-  it("uses font-display: block everywhere — a line waits for Barlow instead of drawing the stand-in first", () => {
+  it("uses font-display: block everywhere — a line waits for its face instead of drawing the stand-in first", () => {
     expect(faces.every((f) => f.display === "block")).toBe(true);
   });
 
@@ -38,12 +38,12 @@ describe("APP_FONTS", () => {
     expect(APP_FONTS.filter((f) => f.preload).map((f) => `${f.family} ${f.weight}`)).toEqual([
       "Barlow 400",
       "Barlow 500",
-      "Barlow Condensed 600",
+      "Saira Condensed 600",
     ]);
   });
 
   it("names the files the way @fontsource does", () => {
-    expect(fontFile(APP_FONTS[5], "latin", "woff2")).toBe("barlow-condensed-latin-600-normal.woff2");
+    expect(fontFile(APP_FONTS[5], "latin", "woff2")).toBe("saira-condensed-latin-600-normal.woff2");
   });
 });
 
@@ -51,7 +51,7 @@ describe("loadLaterFonts", () => {
   it("asks for every face that isn't preloaded, and only those", () => {
     const asked: string[] = [];
     loadLaterFonts({ load: (font) => (asked.push(font), Promise.resolve([])) });
-    expect(asked).toEqual(['600 1em "Barlow"', '700 1em "Barlow"', '500 1em "Barlow Condensed"']);
+    expect(asked).toEqual(['600 1em "Barlow"', '700 1em "Barlow"', '500 1em "Saira Condensed"']);
   });
 
   it("swallows a failed load (the text falls back on its own)", async () => {

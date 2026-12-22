@@ -16,18 +16,18 @@ export const APP_FONTS = [
   { family: "Barlow", weight: 500, preload: true },
   { family: "Barlow", weight: 600, preload: false },
   { family: "Barlow", weight: 700, preload: false },
-  { family: "Barlow Condensed", weight: 500, preload: false },
-  { family: "Barlow Condensed", weight: 600, preload: true },
+  { family: "Saira Condensed", weight: 500, preload: false },
+  { family: "Saira Condensed", weight: 600, preload: true },
 ] as const;
 
 export type AppFont = (typeof APP_FONTS)[number];
 
-/** The face's @fontsource package: `barlow`, `barlow-condensed`. */
+/** The face's @fontsource package: `barlow`, `saira-condensed`. */
 export function fontPackage(font: AppFont): string {
   return font.family.toLowerCase().replace(/ /g, "-");
 }
 
-/** The face's file in its package, e.g. `barlow-condensed-latin-600-normal.woff2`. */
+/** The face's file in its package, e.g. `saira-condensed-latin-600-normal.woff2`. */
 export function fontFile(
   font: AppFont,
   subset: "latin" | "latin-ext" | "vietnamese",

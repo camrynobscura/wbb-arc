@@ -41,8 +41,8 @@
   --app-width: 600px;
 
   /* Every rule that sets the heading face also sets `font-stretch: condensed` (fonts.test.ts checks):
-     if Barlow hasn't loaded after 3 s, the system font stands in at its condensed width. */
-  --font-heading: "Barlow Condensed", system-ui, sans-serif;
+     if Saira Condensed hasn't loaded after 3 s, the system font stands in at its condensed width. */
+  --font-heading: "Saira Condensed", system-ui, sans-serif;
   --font-heading-weight: 600;
   --font-body: "Barlow", system-ui, sans-serif;
 

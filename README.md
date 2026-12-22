@@ -248,6 +248,6 @@ Arc is an independent, unofficial project, not affiliated with the WNBA or ESPN.
 
 ## License
 
-The code is under the [MIT License](LICENSE). That covers the code only: the Barlow fonts keep their own license (SIL
-Open Font License, [`assets/brand/fonts/OFL.txt`](assets/brand/fonts/OFL.txt)), and player stats and photos come from
-ESPN and belong to their owners.
+The code is under the [MIT License](LICENSE). That covers the code only: the Barlow and Saira Condensed fonts keep
+their own license (SIL Open Font License, [`assets/brand/fonts/`](assets/brand/fonts/)), and player stats
+and photos come from ESPN and belong to their owners.

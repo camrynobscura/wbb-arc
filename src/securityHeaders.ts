@@ -6,7 +6,7 @@
  *   scripts  — our bundle, the two inline scripts (by hash), Cloudflare's analytics beacon (live site only);
  *   styles   — our stylesheet (React's style props go through the CSSOM, which a CSP doesn't restrict);
  *   images   — ours, `data:` (the stat picker's ▾ in theme.css), ESPN's headshots;
- *   fonts    — ours (bundled Barlow);
+ *   fonts    — ours (bundled Barlow and Saira Condensed);
  *   connects — ours, the API, Cloudflare's beacon reports.
  * The policy is enforced: a new outside host or inline script must be added here, or the browser blocks it.
  * X-Frame-Options: DENY says what frame-ancestors does, for older browsers. HSTS comes from Netlify.
