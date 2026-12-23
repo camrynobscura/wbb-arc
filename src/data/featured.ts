@@ -34,7 +34,7 @@ export const FEATURED: FeaturedPlayer[] = [
   { espn: "3065570", name: "Kelsey Plum", pos: "G", team: "Phoenix Mercury" },
   { espn: "4066533", name: "Sabrina Ionescu", pos: "G", team: "New York Liberty" },
   { espn: "4433405", name: "Kamilla Cardoso", pos: "C", team: "Chicago Sky" },
-  { espn: "2490553", name: "Brittney Griner", pos: "C", team: "Connecticut Sun" },
+  { espn: "2490553", name: "Brittney Griner", pos: "C", team: "Houston Comets" },
   { espn: "4398729", name: "Emily Engstler", pos: "F", team: "Portland Fire" },
   { espn: "5220150", name: "Dominique Malonga", pos: "C", team: "Seattle Storm" },
 ];

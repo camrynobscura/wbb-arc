@@ -39,8 +39,12 @@ describe("playerMeta", () => {
       spoken: "Las Vegas Aces, center, #22",
     });
     expect(playerMeta(wilson).shown).toBe("Las Vegas Aces · C"); // search rows carry no number
-    // Off-roster (international duty): no team, no dangling separator.
-    expect(playerMeta(summary({ pos: "G", jersey: 12 }), true)).toEqual({ shown: "G · #12", spoken: "guard, #12" });
+  });
+
+  it("an active player with no team: the career span stands in, as for an off-roster player", () => {
+    // ESPN can keep a player active on a franchise it no longer lists (the Sun after the move to Houston).
+    const stranded = summary({ pos: "C", jersey: 41, firstYear: 2019, lastYear: 2022 });
+    expect(playerMeta(stranded, true)).toEqual({ shown: "2019–2022 · C", spoken: "2019–2022, center" });
   });
 
   it("an off-roster player: the career span stands in for the team, position only if known — and NO 'Retired'", () => {

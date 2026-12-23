@@ -34,13 +34,14 @@ describe("teamTint — the per-team headshot overlay color", () => {
   });
 
   it("covers the whole current league", () => {
-    // The 15 abbreviations our API sends today (verified against /players, 2026-09-18).
+    // The 15 abbreviations our API sends today (verified against /players, 2026-12-22: the Sun became
+    // the Houston Comets).
     expect(Object.keys(TEAMS).sort()).toEqual([
       "ATL",
       "CHI",
-      "CON",
       "DAL",
       "GS",
+      "HOU",
       "IND",
       "LA",
       "LV",

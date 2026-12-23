@@ -21,9 +21,9 @@ export interface TeamInfo {
 export const TEAMS: Record<string, TeamInfo> = {
   ATL: { name: "Atlanta Dream", tint: "#c65868" }, // ESPN primary
   CHI: { name: "Chicago Sky", tint: "#5091cd" }, // ESPN primary
-  CON: { name: "Connecticut Sun", tint: "#e36c4b" }, // ESPN primary
   DAL: { name: "Dallas Wings", tint: "#bbc274" }, // ESPN alternate
   GS: { name: "Golden State Valkyries", tint: "#b279de" }, // ESPN primary
+  HOU: { name: "Houston Comets", tint: "#ce0e2d" }, // ESPN primary (fetched 2026-12-22)
   IND: { name: "Indiana Fever", tint: "#d56668" }, // ESPN alternate
   LV: { name: "Las Vegas Aces", tint: "#a7a8aa" }, // ESPN primary — grey on purpose (greyscale)
   LA: { name: "Los Angeles Sparks", tint: "#deac41" }, // ESPN alternate
